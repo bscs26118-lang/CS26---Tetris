@@ -1,8 +1,8 @@
 # CS26B Tetris Project
 
-**Name:**
+**Name:** Muhammad Ahmad
 
-**Roll Number:**
+**Roll Number:** BSCS26118
 
 **Deadline:** 16 December 2026
 
