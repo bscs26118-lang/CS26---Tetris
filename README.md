@@ -124,18 +124,24 @@ will lose these marks.
 
 ## My Project (fill this in)
 
-**How to use my program (controls):**
 
-- 
 
-**Features that work:**
+How to use my program (controls):
 
-- 
+Left / Right: move; Up: rotate; Down: soft drop
+P: pause; Enter: restart after game over; Q: quit
 
-**Extra features (bonus):**
+Features that work:
 
-- 
+10 x 20 board, seven pieces, rotation and collision checks
+Line clearing, scoring, next piece preview, speed-up every 10 lines, game over
 
-**Known problems / things that do not work:**
+Extra features (bonus):
 
-- 
+None
+
+Known problems / things that do not work:
+
+Holding Left or Right moves only one column per press.
+No on-screen labels. Score is under the yellow bar, lines under the green bar.
+A red board means game over.
