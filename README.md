@@ -124,24 +124,27 @@ will lose these marks.
 
 ## My Project (fill this in)
 
-
+My Project
 
 How to use my program (controls):
 
 Left / Right: move; Up: rotate; Down: soft drop
-P: pause; Enter: restart after game over; Q: quit
+P: pause; Q: quit
+Game over screen: Enter plays again, 1 / 2 / 3 restarts on easy / medium / hard
 
 Features that work:
 
 10 x 20 board, seven pieces, rotation and collision checks
-Line clearing, scoring, next piece preview, speed-up every 10 lines, game over
+Line clearing, scoring, next piece preview, speed-up every 10 lines
+Score and line labels, game over menu, best score for the session
 
 Extra features (bonus):
 
-None
+Game over menu with speed choice
+Best score for the session
 
 Known problems / things that do not work:
 
 Holding Left or Right moves only one column per press.
-No on-screen labels. Score is under the yellow bar, lines under the green bar.
-A red board means game over.
+The best score is lost when the program closes.
+
