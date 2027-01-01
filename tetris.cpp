@@ -35,6 +35,8 @@ int board[ROWS][COLS];   // 0 = empty, otherwise piece type + 1
 Piece current;
 int nextType, score, lines;
 bool gameOver;
+int bestScore = 0;       // best score since the program started
+int startLevel = 0;      // 0 = easy, 1 = medium, 2 = hard
 
 Piece makePiece(int type) {
     Piece p;
@@ -106,6 +108,7 @@ void spawnPiece() {
     nextType = rand() % 7;
     if (!fits(current)) {
         gameOver = true;
+        if (score > bestScore) bestScore = score;
         cout << "Game over! Score: " << score << "  (Enter to restart)\n";
     }
 }
@@ -241,6 +244,49 @@ void drawNumber(int n, int left, int top) {
     }
 }
 
+// Draws a word. Only the characters the game needs are defined
+void drawText(const char* word, int left, int top) {
+    const char* letters = "ABCDEGHILMNOPQRSTUVY123";
+    const char* shapes[23] = {
+        "010101111101101", "110101110101110", "111100100100111", "110101101101110",
+        "111100111100111", "111100101101111", "101101111101101", "111010010010111",
+        "100100100100111", "101111111101101", "110101101101101", "111101101101111",
+        "111101111100100", "111101101111001", "110101110101101", "111100111001111",
+        "111010010010010", "101101101101111", "101101101101010", "101101010010010",
+        "010110010010111", "111001111100111", "111001111001111"
+    };
+    int w = 0;
+    while (word[w] != '\0') {
+        int k = 0;
+        while (k < 23) {
+            if (letters[k] == word[w]) {
+                int i = 0;
+                while (i < 15) {
+                    if (shapes[k][i] == '1')
+                        fillRect(left + (i % 3) * 4, top + (i / 3) * 4, 4, 4, 255, 255, 255);
+                    i++;
+                }
+            }
+            k++;
+        }
+        left += 16;
+        w++;
+    }
+}
+
+void drawGameOver() {
+    fillRect(0, 100, COLS * CELL, 400, 20, 20, 20);
+    drawText("GAME OVER", 80, 130);
+    drawText("BEST", 80, 180);
+    drawNumber(bestScore, 160, 175);
+    drawText("ENTER PLAY AGAIN", 22, 250);
+    drawText("Q QUIT", 102, 290);
+    drawText("1 EASY", 86, 360);
+    drawText("2 MEDIUM", 86, 400);
+    drawText("3 HARD", 86, 440);
+    fillRect(66, 363 + startLevel * 40, 12, 12, 230, 220, 0);   // current speed
+}
+
 void drawGame() {
     fillRect(0, 0, img.W, img.H, 40, 40, 50);                       // side panel
     fillRect(0, 0, COLS * CELL, ROWS * CELL, gameOver ? 90 : 0, 0, 0);   // board
@@ -276,10 +322,14 @@ void drawGame() {
             i++;
         }
     }
+    drawText("SCORE", 320, 135);
     fillRect(320, 160, 140, 5, 230, 220, 0);
     drawNumber(score, 320, 175);
+    drawText("LINES", 320, 235);
     fillRect(320, 260, 140, 5, 0, 200, 0);
     drawNumber(lines, 320, 275);
+
+    if (gameOver) drawGameOver();
 }
 
 int main() {
@@ -300,7 +350,10 @@ int main() {
         if (is_key_pressed('P')) paused = !paused;
 
         if (gameOver) {
-            if (is_key_pressed(257)) newGame();          // Enter
+            if (is_key_pressed(257)) newGame();          // Enter: same speed
+            if (is_key_pressed('1')) { startLevel = 0; newGame(); }
+            if (is_key_pressed('2')) { startLevel = 1; newGame(); }
+            if (is_key_pressed('3')) { startLevel = 2; newGame(); }
         }
         else if (!paused) {
             if (is_key_pressed(263)) tryMove(-1, 0);     // Left
@@ -308,7 +361,7 @@ int main() {
             if (is_key_pressed(265)) rotatePiece();      // Up
 
             // Falls faster every 10 lines
-            double delay = 0.8 - 0.07 * (lines / 10);
+            double delay = 0.8 - 0.2 * startLevel - 0.07 * (lines / 10);
             if (delay < 0.1) delay = 0.1;
             if (is_key_down(264)) delay = 0.05;          // Down
 
